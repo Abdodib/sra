@@ -1,25 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
-
-export default App;
+ import React, { useState } from 'react';
+  import AddItem from './AddItem';
+  import ItemList from './ItemList';
+  function App() {
+    const [items, setItems] = useState([]);
+    /*before use react dev tool 
+    const addItem = (item) => {
+      items.push(item);
+      setItems(items); 
+    };*/
+    //after use react dev tool 
+    const addItem = (item) => {
+      setItems([...items, item]);  
+    };
+    return (
+      <div>
+        <h1>Item Manager</h1>
+        <AddItem addItem={addItem} />
+        <ItemList items={items} />
+      </div>
+    );
+  }
+  export default App;
+  
